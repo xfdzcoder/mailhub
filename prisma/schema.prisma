@@ -486,6 +486,10 @@ model AttachmentStorageReservation {
   organizationId String @map("organization_id") @db.Uuid
   accountId String @map("account_id") @db.Uuid
   objectId String @map("object_id") @db.Uuid
+  // Target identity is journal evidence, deliberately not an Attachment relation.
+  purpose String @default("CREATE")
+  targetAttachmentId String? @map("target_attachment_id") @db.Uuid
+  repairSnapshot Json? @map("repair_snapshot") @db.JsonB
   reservedBytes BigInt @map("reserved_bytes")
   state String @default("RESERVED")
   expiresAt DateTime @map("expires_at") @db.Timestamptz
@@ -493,6 +497,7 @@ model AttachmentStorageReservation {
   object StoredAttachmentObject @relation(fields: [objectId], references: [id], onDelete: Restrict)
   @@index([state, expiresAt])
   @@index([organizationId, state])
+  @@index([targetAttachmentId, purpose, state], map: "attachment_storage_reservations_target_purpose_state_idx")
   @@map("attachment_storage_reservations")
 }
 

@@ -120,3 +120,6 @@ Source/runtime/migrate scan commands were attempted and blocked by missing Trivy
 Docker is also unavailable for container smoke/migration checks. These existing
 release gates remain required in CI; no gate or exception was changed. No operator
 credentials, data, or services were used. This backend change has no visual preview.
+
+The inactive [repair reservation identity foundation](attachment-repair-identity.md)
+adds preparation evidence only; it does not enable repair publication.
